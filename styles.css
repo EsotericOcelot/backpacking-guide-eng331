@@ -386,7 +386,7 @@ main,
 
 .gear-card {
   min-width: 0;
-  padding: 26px;
+  padding: 22px;
 
   background: var(--surface);
   border: 1px solid var(--border);
@@ -395,7 +395,7 @@ main,
 
 .gear-label {
   display: inline-block;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   padding: 4px 10px;
 
   background: var(--green-light);
@@ -420,7 +420,7 @@ main,
 }
 
 .gear-card details {
-  padding-top: 16px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 
@@ -436,10 +436,16 @@ main,
 }
 
 .gear-card details p {
-  margin-top: 14px;
+  margin-top: 10px;
   margin-bottom: 0;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.gear-card details .gear-source {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 /* ---------- Checklist ---------- */
