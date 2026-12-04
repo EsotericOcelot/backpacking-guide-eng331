@@ -146,3 +146,15 @@ window.addEventListener("afterprint", () => {
   gearPrintState = undefined;
   filterGear();
 });
+
+// Overview links also work when their destination is hidden by a gear filter.
+document.querySelector(".gear-overview").addEventListener("click", event => {
+  const link = event.target.closest(".gear-detail-link");
+  if (!link) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  categoryFilter.value = "all";
+  applicabilityFilter.value = "all";
+  filterGear();
+  target.closest(".gear-card").querySelector("details").open = true;
+});

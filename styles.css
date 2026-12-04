@@ -448,6 +448,69 @@ main,
   line-height: 1.5;
 }
 
+/* ---------- Gear overview tables ---------- */
+
+.gear-overview-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 24px 32px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  --overview-tint: #e7ede1;
+  --overview-edge: #526b43;
+}
+
+.overview-duration { --overview-tint: #e8eef5; --overview-edge: #42617f; }
+.overview-temperature { --overview-tint: #f6ecdd; --overview-edge: #8b5e2b; }
+.overview-environment { --overview-tint: #eee8f3; --overview-edge: #705282; }
+
+.gear-overview-table caption {
+  padding: 14px 16px;
+  background: var(--overview-tint);
+  border-left: 4px solid var(--overview-edge);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.gear-overview-table caption span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.gear-overview-table th,
+.gear-overview-table td {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.gear-overview-table thead th { background: var(--surface); }
+.gear-overview-table th:first-child { width: 28%; }
+.gear-overview-table tbody th { background: var(--overview-tint); }
+.gear-overview-table td p { margin-bottom: 0; }
+.gear-overview-table .gear-overview-links { margin-top: 8px; font-size: 0.85rem; }
+.gear-card h4[id] { scroll-margin-top: 150px; }
+
+@media (max-width: 600px) {
+  .gear-overview-table { font-size: 0.9rem; }
+  .gear-overview-table th,
+  .gear-overview-table td { padding: 10px; }
+  .gear-overview-table th:first-child { width: 32%; }
+}
+
+@media print {
+  .gear-overview-table { font-size: 9pt; }
+  .gear-overview-table tr { break-inside: avoid; }
+  .gear-overview-table thead { display: table-header-group; }
+}
+
 /* ---------- Checklist ---------- */
 
 .checklist {
