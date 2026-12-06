@@ -158,3 +158,43 @@ document.querySelector(".gear-overview").addEventListener("click", event => {
   filterGear();
   target.closest(".gear-card").querySelector("details").open = true;
 });
+
+// Track the last section heading above the reading line, including long gear sections.
+const sectionDotLinks = [...document.querySelectorAll(".section-dot-link")];
+const sectionDotTargets = sectionDotLinks.map(link => document.getElementById(link.hash.slice(1)));
+let sectionDotFrame = false;
+function updateSectionDots() {
+  const readingLine = Math.min(window.innerHeight * 0.3, 180);
+  let active = 0;
+  sectionDotTargets.forEach((target, index) => {
+    if (target.getBoundingClientRect().top <= readingLine) active = index;
+  });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    active = sectionDotLinks.length - 1;
+  }
+  sectionDotLinks.forEach((link, index) => {
+    if (index === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  sectionDotFrame = false;
+}
+function scheduleSectionDots() {
+  if (!sectionDotFrame) {
+    sectionDotFrame = true;
+    window.requestAnimationFrame(updateSectionDots);
+  }
+}
+window.addEventListener("scroll", scheduleSectionDots, { passive: true });
+window.addEventListener("resize", scheduleSectionDots);
+window.addEventListener("load", scheduleSectionDots);
+// Keep a tapped label visible briefly without requiring a second tap to navigate.
+let sectionDotLabelTimer;
+sectionDotLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    window.clearTimeout(sectionDotLabelTimer);
+    sectionDotLinks.forEach(other => other.classList.remove("is-revealed"));
+    link.classList.add("is-revealed");
+    sectionDotLabelTimer = window.setTimeout(() => link.classList.remove("is-revealed"), 1800);
+  });
+});
+updateSectionDots();
