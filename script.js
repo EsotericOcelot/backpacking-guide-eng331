@@ -198,3 +198,72 @@ sectionDotLinks.forEach(link => {
   });
 });
 updateSectionDots();
+
+// Compact touch navigation; desktop retains independently expanding dots.
+const mobileSectionToggle = document.querySelector(".mobile-section-toggle");
+const quickSectionNav = document.querySelector("#quick-section-nav");
+mobileSectionToggle.hidden = false;
+function closeQuickSections() {
+  quickSectionNav.classList.remove("is-open");
+  mobileSectionToggle.setAttribute("aria-expanded", "false");
+}
+mobileSectionToggle.addEventListener("click", () => {
+  const open = quickSectionNav.classList.toggle("is-open");
+  mobileSectionToggle.setAttribute("aria-expanded", String(open));
+});
+sectionDotLinks.forEach(link => link.addEventListener("click", () => {
+  closeQuickSections();
+  if (window.matchMedia("(max-width: 700px)").matches) mobileSectionToggle.focus({ preventScroll: true });
+}));
+document.addEventListener("click", event => {
+  if (!quickSectionNav.contains(event.target) && !mobileSectionToggle.contains(event.target)) closeQuickSections();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && quickSectionNav.classList.contains("is-open")) {
+    closeQuickSections();
+    mobileSectionToggle.focus();
+  }
+});
+
+// Preserve the full-image links as a fallback when dialog is unsupported.
+const imageViewer = document.querySelector("#image-viewer");
+const viewerImage = document.querySelector("#image-viewer-image");
+const viewerStage = document.querySelector(".image-viewer-stage");
+const zoomIn = document.querySelector("#image-zoom-in");
+const zoomOut = document.querySelector("#image-zoom-out");
+const zoomReset = document.querySelector("#image-zoom-reset");
+let viewerZoom = 1;
+let viewerLink;
+function resizeViewerImage() {
+  if (!viewerImage.naturalWidth) return;
+  const fitWidth = Math.min(viewerImage.naturalWidth, viewerStage.clientWidth);
+  viewerImage.style.width = `${Math.round(fitWidth * viewerZoom)}px`;
+  document.querySelector("#image-zoom-value").textContent = `${Math.round(viewerZoom * 100)}%`;
+  zoomOut.disabled = viewerZoom <= 1;
+  zoomIn.disabled = viewerZoom >= 4;
+}
+viewerImage.addEventListener("load", resizeViewerImage);
+document.querySelectorAll("main .diagram-image-link").forEach(link => {
+  link.addEventListener("click", event => {
+    if (typeof imageViewer.showModal !== "function" || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    viewerLink = link;
+    viewerZoom = 1;
+    viewerImage.alt = link.querySelector("img").alt;
+    viewerImage.src = link.href;
+    imageViewer.showModal();
+    document.body.classList.add("image-viewer-open");
+    resizeViewerImage();
+    viewerStage.scrollTo(0, 0);
+    document.querySelector("#image-viewer-close").focus();
+  });
+});
+zoomIn.addEventListener("click", () => { viewerZoom = Math.min(4, viewerZoom + 0.5); resizeViewerImage(); });
+zoomOut.addEventListener("click", () => { viewerZoom = Math.max(1, viewerZoom - 0.5); resizeViewerImage(); });
+zoomReset.addEventListener("click", () => { viewerZoom = 1; resizeViewerImage(); viewerStage.scrollTo(0, 0); });
+document.querySelector("#image-viewer-close").addEventListener("click", () => imageViewer.close());
+imageViewer.addEventListener("close", () => {
+  document.body.classList.remove("image-viewer-open");
+  if (viewerLink) viewerLink.focus({ preventScroll: true });
+});
+window.addEventListener("resize", () => { if (imageViewer.open) resizeViewerImage(); });

@@ -29,7 +29,8 @@
     </nav>
   </header>
 
-  <nav class="section-dots" aria-label="Quick section navigation">
+  <button class="mobile-section-toggle" type="button" aria-expanded="false" aria-controls="quick-section-nav" hidden>Sections</button>
+  <nav class="section-dots" id="quick-section-nav" aria-label="Quick section navigation">
     <ul>
       <li><a class="section-dot-link" href="#start" aria-current="location"><span class="section-dot-label">Introduction</span><span class="section-dot" aria-hidden="true"></span></a></li>
       <li><a class="section-dot-link" href="#plan"><span class="section-dot-label">Plan your trip</span><span class="section-dot" aria-hidden="true"></span></a></li>
@@ -751,12 +752,12 @@ Match the bag’s temperature rating and the pad’s insulation to expected nigh
           the top is one option, not a rule for every backpack.</p>
       </aside>
       <figure class="diagram-figure packing-figure">
-        <a class="diagram-image-link" href="assets/Packweightdistribution%20guide.png" aria-label="Open the pack weight distribution diagram at full size">
+        <a class="diagram-image-link" href="assets/Packweightdistribution%20guide.png" aria-label="Zoom the pack weight distribution diagram">
           <img src="assets/Packweightdistribution%20guide.png" width="780" height="520" loading="lazy"
             alt="Group-created packing diagram: green for accessible supplies, red for heavy items near the back, blue for light buffer items, and yellow for sleeping equipment at the bottom.">
         </a>
         <figcaption>Use the zones as a starting point, adapting them to your pack’s compartments.
-          <a href="assets/Packweightdistribution%20guide.png">Open the full-size diagram</a>.</figcaption>
+          <a href="assets/Packweightdistribution%20guide.png">Open the full-size diagram</a>. Tap or click the image to zoom.</figcaption>
       </figure>
       <section aria-labelledby="packing-zones-heading">
         <h3 id="packing-zones-heading">Match the zones to your equipment</h3>
@@ -923,5 +924,21 @@ Match the bag’s temperature rating and the pad’s insulation to expected nigh
     <p>Traveler’s Guide to Backpacking</p>
     <a href="#start">Back to top ↑</a>
   </footer>
+  <dialog class="image-viewer" id="image-viewer" aria-labelledby="image-viewer-title">
+    <div class="image-viewer-header">
+      <h2 id="image-viewer-title">Packing diagram</h2>
+      <button type="button" id="image-viewer-close">Close</button>
+    </div>
+    <div class="image-viewer-controls" role="group" aria-label="Image size">
+      <button type="button" id="image-zoom-out" aria-label="Zoom out">−</button>
+      <output id="image-zoom-value" aria-live="polite">100%</output>
+      <button type="button" id="image-zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="image-zoom-reset">Fit image</button>
+    </div>
+    <p class="image-viewer-hint">Zoom in, then scroll or swipe to see different parts of the diagram.</p>
+    <div class="image-viewer-stage" tabindex="0" aria-label="Scrollable diagram">
+      <img id="image-viewer-image" alt="">
+    </div>
+  </dialog>
 </body>
 </html>
