@@ -511,6 +511,17 @@ main,
   .gear-overview-table thead { display: table-header-group; }
 }
 
+/* ---------- Expanded equipment comparisons ---------- */
+.equipment-choices { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+.equipment-choice { margin-top: 36px; scroll-margin-top: 150px; }
+.equipment-choice > h4 { margin-bottom: 12px; font-size: 1.3rem; }
+.equipment-choice > p { max-width: 80ch; }
+.equipment-choice-nav { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-block: 20px; }
+.equipment-choice-nav a { padding-block: 6px; font-weight: 650; }
+.equipment-choice .gear-overview-table { margin-bottom: 16px; }
+.equipment-choice .section-source { margin-block: 8px; font-size: 0.85rem; }
+.gear-choice-link { font-weight: 650; }
+
 /* ---------- Packing instructions ---------- */
 
 .packing-access {
