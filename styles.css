@@ -511,6 +511,58 @@ main,
   .gear-overview-table thead { display: table-header-group; }
 }
 
+/* ---------- Packing instructions ---------- */
+
+.packing-access {
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  background: var(--green-light);
+  border-left: 4px solid var(--green);
+  border-radius: 0 10px 10px 0;
+}
+
+.packing-access h3 { margin-bottom: 8px; font-size: 1.1rem; }
+.packing-access p { margin-bottom: 0; }
+.packing-figure { max-width: 780px; margin: 0 auto 32px; }
+.packing-figure .diagram-image-link { display: block; }
+.packing-figure img { display: block; width: 100%; height: auto; }
+.packing-figure figcaption { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+
+.packing-zones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 32px;
+}
+
+.packing-zones > div {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--zone-color);
+  border-radius: 0 10px 10px 0;
+  background: var(--zone-tint);
+}
+
+.packing-zone-access { --zone-color: #476c3c; --zone-tint: #edf3e8; }
+.packing-zone-heavy { --zone-color: #a3453e; --zone-tint: #f8eeeb; }
+.packing-zone-buffer { --zone-color: #426c99; --zone-tint: #edf2f8; }
+.packing-zone-sleep { --zone-color: #95711f; --zone-tint: #faf5e5; }
+.packing-zones dt { font-weight: 700; margin-bottom: 8px; }
+.packing-zones dd { margin: 0; }
+.packing-steps { padding-left: 1.5rem; }
+.packing-steps li { padding-left: 6px; margin-bottom: 12px; }
+
+@media (max-width: 600px) {
+  .packing-zones { grid-template-columns: 1fr; }
+  .packing-access, .packing-zones > div { padding: 16px; }
+}
+
+@media print {
+  .packing-figure { max-width: 115mm; }
+  .packing-zones > div, .packing-steps li { break-inside: avoid; }
+}
+
 /* ---------- Checklist ---------- */
 
 .checklist {
