@@ -1014,3 +1014,12 @@ body.image-viewer-open { overflow: hidden; }
   .mobile-section-toggle, .image-viewer { display: none !important; }
   body { padding-right: 0; }
 }
+
+/* ---------- Compact gear headers and consolidated references ---------- */
+.gear-card-heading { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 8px; }
+.gear-card-heading h4 { flex: 1 1 120px; margin: 0; }
+.gear-card-heading .gear-label { flex: 0 0 auto; max-width: 100%; margin: 0; padding: 3px 6px; font-size: 0.65rem; letter-spacing: 0; line-height: 1.5; }
+.navigation-hint { max-width: 65ch; margin-bottom: 20px; color: var(--muted); font-size: 0.9rem; }
+.resource-list li { margin-bottom: 20px; }
+.resource-list li p { margin: 5px 0 0; color: var(--muted); font-size: 0.9rem; }
+.gear-overview { margin-bottom: 40px; }
